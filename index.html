@@ -14,6 +14,7 @@
 <meta property="og:image" content="https://sentinela-navy-five.vercel.app/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fontes/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="css/site.css">
@@ -38,8 +39,8 @@
 <!-- abertura: some sozinha mesmo sem JavaScript -->
 <div class="abertura" aria-hidden="true">
   <div class="abertura-caixa">
-    <img src="assets/logo.png" width="56" height="56" alt="">
-    <b class="abertura-marca">SENTINEL<span>A</span></b>
+    <img class="l-pos" src="assets/marca/logo.webp" width="840" height="243" alt="">
+    <img class="l-neg" src="assets/marca/logo-negativo.webp" width="840" height="243" alt="">
     <span class="abertura-barra"><i></i></span>
     <small>conectando aos coletores…</small>
   </div>
@@ -48,8 +49,8 @@
 <header class="nav" data-nav>
   <div class="miolo nav-miolo">
     <a class="marca" href="#topo" aria-label="SENTINELA, início">
-      <img src="assets/logo.png" width="28" height="28" alt="">
-      <b>SENTINEL<span>A</span></b>
+      <img class="l-pos" src="assets/marca/compacto.webp" width="446" height="96" alt="">
+      <img class="l-neg" src="assets/marca/compacto-negativo.webp" width="446" height="96" alt="">
     </a>
     <nav class="nav-links" id="menu" aria-label="Seções">
       <a href="#telas">Telas</a>
@@ -286,8 +287,8 @@
     </div>
     <div class="fluxo-centro" data-revela>
       <div class="fluxo-anel" aria-hidden="true"><i></i><i></i></div>
-      <img src="assets/icones/sentinela.webp" width="72" height="72" loading="lazy" alt="">
-      <b>SENTINEL<span>A</span></b>
+      <img class="l-pos" src="assets/marca/compacto.webp" width="446" height="96" loading="lazy" alt="SENTINELA">
+      <img class="l-neg" src="assets/marca/compacto-negativo.webp" width="446" height="96" loading="lazy" alt="SENTINELA">
       <span>servidor próprio sobre Proxmox VE</span>
       <ul><li>coletor</li><li>séries históricas</li><li>hub de alertas</li><li>IA local</li></ul>
     </div>
@@ -377,7 +378,7 @@
 <footer class="rodape">
   <div class="miolo rodape-grade">
     <div class="rodape-marca">
-      <div class="marca"><img src="assets/logo.png" width="28" height="28" alt=""><b>SENTINEL<span>A</span></b></div>
+      <div class="marca"><img class="l-pos" src="assets/marca/logo.webp" width="840" height="243" loading="lazy" alt="SENTINELA · Segurança da Informação"><img class="l-neg" src="assets/marca/logo-negativo.webp" width="840" height="243" loading="lazy" alt="SENTINELA · Segurança da Informação"></div>
       <p>Central de alertas, inventário, monitoramento e análise de rede de uma universidade estadual paranaense. Apresentado no HubGovTech.</p>
     </div>
     <nav aria-label="Rodapé: seções">
