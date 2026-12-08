@@ -75,13 +75,48 @@
     });
   });
 
-  /* ------------------------------------------------ simulador embutido */
-  var play = $("[data-abrir-sim]");
-  if (play) play.addEventListener("click", function () {
-    var m = $("[data-fachada]"), f = d.createElement("iframe");
-    f.src = "simulador/index.html"; f.title = "Simulador do SENTINELA"; f.setAttribute("loading", "lazy");
-    m.textContent = ""; m.appendChild(f);
-  });
+  /* ------------------------------------------------ gravação do simulador ("Veja funcionando") */
+  // Toca sozinha, sem som, só quando aparece na tela, e pausa ao sair. Com menos movimento
+  // pedido (ou se o navegador barrar o autoplay), fica a capa com o botão de assistir.
+  var vs = $("[data-video-sim]");
+  if (vs) (function () {
+    var v = $("video", vs), botao = $("[data-video-play]", vs), pausa = $("[data-video-pausa]", vs);
+    var fases = $$(".fase", vs), inicios = [0].concat((vs.getAttribute("data-fases") || "").split(",").map(Number));
+    var quer = movimento, raf = 0;
+    function pintar() {
+      var t = v.currentTime, dur = v.duration || 20;
+      fases.forEach(function (f, k) {
+        var ini = inicios[k], fim = k + 1 < inicios.length ? inicios[k + 1] : dur;
+        var p = t <= ini ? 0 : t >= fim ? 1 : (t - ini) / (fim - ini);
+        f.style.setProperty("--p", (p * 100).toFixed(1) + "%");
+        f.classList.toggle("on", t >= ini && t < fim);
+      });
+    }
+    function desenhar() { pintar(); if (!v.paused) raf = requestAnimationFrame(desenhar); }
+    v.addEventListener("timeupdate", pintar); // rAF para em aba escondida; timeupdate não
+    function tocar() {
+      v.preload = "auto";
+      var pr = v.play();
+      if (pr && pr.catch) pr.catch(function () { botao.hidden = false; });
+    }
+    v.addEventListener("playing", function () {
+      vs.classList.add("tocando"); botao.hidden = true; pausa.hidden = false;
+      pausa.setAttribute("aria-label", "Pausar o vídeo"); pausa.setAttribute("aria-pressed", "false");
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(desenhar);
+    });
+    v.addEventListener("pause", function () {
+      pausa.setAttribute("aria-label", "Continuar o vídeo"); pausa.setAttribute("aria-pressed", "true");
+      cancelAnimationFrame(raf); desenhar();
+    });
+    botao.addEventListener("click", function () { quer = true; tocar(); });
+    pausa.addEventListener("click", function () { if (v.paused) { quer = true; tocar(); } else { quer = false; v.pause(); } });
+    if (!quer) botao.hidden = false;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { if (quer) tocar(); } else if (!v.paused) v.pause();
+      }, { threshold: 0.35 }).observe(vs);
+    } else if (quer) tocar();
+  })();
 
   /* ------------------------------------------------ incidente: passos, telas, celular, relógio */
   var HORAS = ["12:08:04", "12:08:31", "12:09:10", "12:10:22", "12:12:05"];

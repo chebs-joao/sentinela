@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fontes/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=20261208">
 <script>
   // Tema igual ao do sistema: segue o sistema operacional até a pessoa escolher
   // (a escolha fica no navegador, na mesma chave do SENTINELA).
@@ -31,7 +31,7 @@
 </script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-<script src="js/site.js" defer></script>
+<script src="js/site.js?v=20261208" defer></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -362,15 +362,22 @@
         <a class="botao primario grande" href="simulador/index.html">Abrir o simulador <span aria-hidden="true">→</span></a>
         <a class="botao grande" href="simulador/index.html#/m/mural">Ir direto ao mural</a>
       </div>
-      <p class="final-nota"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>O simulador pede usuário e senha de teste. Peça o seu a um dos <a href="#contato">desenvolvedores</a>.</span></p>
+      <p class="final-nota"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>O simulador pede usuário e senha de teste. Peça o seu a um dos <a href="#contato">desenvolvedores</a>.</span></p>
     </div>
-    <div class="janela fachada">
-      <div class="janela-barra"><b>SENTINEL<span>A</span></b><span>simulador</span><em class="selo ok">ao vivo</em></div>
-      <div class="moldura" data-fachada>
-        <img src="assets/telas/hub-1600.webp" srcset="assets/telas/hub-800.webp 800w, assets/telas/hub-1600.webp 1600w" sizes="(min-width: 960px) 50vw, 92vw" width="1600" height="900" loading="lazy" decoding="async" alt="Hub do simulador">
-        <button class="fachada-play" type="button" data-abrir-sim><i aria-hidden="true"></i>Abrir aqui mesmo</button>
+    <figure class="janela fachada" data-video-sim data-fases="7.4,13.7">
+      <div class="janela-barra"><b>SENTINEL<span>A</span></b><span>mural da TV</span><em class="selo ok">gravação do simulador</em></div>
+      <div class="moldura">
+        <img src="assets/video/mural-capa-1280.webp" srcset="assets/video/mural-capa-800.webp 800w, assets/video/mural-capa-1280.webp 1280w" sizes="(min-width: 960px) 50vw, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="O mural da TV no simulador: setores, computadores e destinos ao vivo">
+        <video muted loop playsinline preload="none" width="1280" height="720" aria-hidden="true" tabindex="-1"><source src="assets/video/mural.mp4" type="video/mp4"></video>
+        <button class="fachada-play" type="button" data-video-play hidden><i aria-hidden="true"></i>Assistir à gravação (20 s)</button>
+        <button class="video-pausa" type="button" aria-label="Pausar o vídeo" aria-pressed="false" data-video-pausa hidden><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path class="p-pausa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="p-tocar" d="M8 5v14l11-7z"/></svg></button>
       </div>
-    </div>
+      <figcaption class="video-fases">
+        <span class="fase" data-fase="0"><i aria-hidden="true"></i>Rede ao vivo</span>
+        <span class="fase" data-fase="1"><i aria-hidden="true"></i>Incidente crítico <kbd>I</kbd></span>
+        <span class="fase" data-fase="2"><i aria-hidden="true"></i>Resolvido <kbd>R</kbd></span>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
