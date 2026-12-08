@@ -360,15 +360,17 @@ kbd { font: 600 .78em var(--mono); padding: .12em .45em; border-radius: var(--ra
 .vant p { margin: 0; font-size: 14.5px; color: var(--texto-2); }
 
 /* ---------------------------------------------------------------- contato */
-.contatos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.contato-c { display: grid; justify-items: start; align-content: start; gap: 6px; padding: 26px; border-radius: var(--raio-g); border: 1px solid var(--borda); background: var(--superficie); box-shadow: var(--sombra-1); }
+.contatos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.contato-c { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 26px; border-radius: var(--raio-g); border: 1px solid var(--borda); background: var(--superficie); box-shadow: var(--sombra-1); }
 .av { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 12px; border-radius: 12px; background: var(--serie-1); color: #fff; font: 700 16px var(--sans); letter-spacing: .02em; }
-.contato-c:nth-child(2) .av { background: var(--marca); color: var(--sobre-marca); }
-.contato-c:nth-child(3) .av { background: var(--serie-7); }
+.contato-c:nth-child(2) .av { background: var(--serie-2); color: #1a1a18; }
+.contato-c:nth-child(3) .av { background: var(--marca); color: var(--sobre-marca); }
+.contato-c:nth-child(4) .av { background: var(--serie-7); }
 .contato-c h3 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; }
 .email { font: 500 13.5px var(--mono); color: var(--info-texto); text-decoration: none; overflow-wrap: anywhere; }
 .email:hover { text-decoration: underline; }
-.copiar { margin-top: 12px; }
+.copiar { margin-top: auto; }
+.contato-c .email { margin-bottom: 12px; }
 
 /* ---------------------------------------------------------------- chamada final (tela de NOC) */
 .final { position: relative; overflow: hidden; padding: clamp(88px, 10vw, 140px) 0; background: var(--fundo); color: var(--texto); }
