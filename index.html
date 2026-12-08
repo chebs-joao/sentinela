@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SENTINELA: a rede inteira da universidade, numa tela só</title>
+<meta name="description" content="Central de alertas, inventário, monitoramento e análise de rede feita pela equipe de TI de uma universidade estadual paranaense. Roda em servidor próprio, com componentes de código aberto.">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SENTINELA: a rede inteira da universidade, numa tela só">
+<meta property="og:description" content="Alertas, inventário, monitoramento e análise de tráfego numa central só, em servidor próprio. Veja o simulador.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preload" href="assets/fontes/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>
+  // Tema igual ao do sistema: segue o sistema operacional até a pessoa escolher
+  // (a escolha fica no navegador, na mesma chave do SENTINELA).
+  // Animações só com movimento permitido; se o GSAP não carregar, nada fica escondido.
+  (function (d) {
+    try { var t = localStorage.getItem("sentinela-tema"); if (t === "light" || t === "dark") d.setAttribute("data-theme", t); } catch (e) {}
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    d.classList.add("anima");
+    setTimeout(function () { if (!window.__sentinela) d.classList.remove("anima"); }, 3500);
+  })(document.documentElement);
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="js/site.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- abertura: some sozinha mesmo sem JavaScript -->
+<div class="abertura" aria-hidden="true">
+  <div class="abertura-caixa">
+    <img src="assets/logo.png" width="56" height="56" alt="">
+    <b class="abertura-marca">SENTINEL<span>A</span></b>
+    <span class="abertura-barra"><i></i></span>
+    <small>conectando aos coletores…</small>
+  </div>
+</div>
+
+<header class="nav" data-nav>
+  <div class="miolo nav-miolo">
+    <a class="marca" href="#topo" aria-label="SENTINELA, início">
+      <img src="assets/logo.png" width="28" height="28" alt="">
+      <b>SENTINEL<span>A</span></b>
+    </a>
+    <nav class="nav-links" id="menu" aria-label="Seções">
+      <a href="#telas">Telas</a>
+      <a href="#incidente">Incidente</a>
+      <a href="#modulos">Módulos</a>
+      <a href="#como">Como funciona</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="nav-direita">
+      <button class="tema" type="button" data-tema aria-label="Alternar tema"></button>
+      <a class="botao primario pequeno nav-abrir" href="simulador/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Abrir o simulador</a>
+      <button class="nav-menu" type="button" aria-expanded="false" aria-controls="menu" data-menu><span></span><span></span><span class="vh">Menu</span></button>
+    </div>
+  </div>
+  <i class="nav-progresso" data-progresso></i>
+</header>
+
+<main id="conteudo">
+
+<!-- ================================================================ topo -->
+<section class="hero" id="topo">
+  <div class="miolo hero-grade">
+    <div class="hero-texto">
+      <p class="selo ok vivo" data-hero>Em uso numa universidade estadual paranaense</p>
+      <h1 class="hero-titulo"><span class="linha">A rede inteira</span> <span class="linha destaque">numa tela só.</span></h1>
+      <p class="lead" data-hero>O SENTINELA é a central de alertas, inventário, monitoramento e análise de rede feita pela própria equipe de TI. Junta o que vivia espalhado em meia dúzia de ferramentas, roda em servidor próprio e avisa a TV da sala e o celular do plantão antes de alguém ligar reclamando.</p>
+      <div class="hero-acoes" data-hero>
+        <a class="botao primario grande" href="simulador/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Abrir o simulador</a>
+        <a class="botao grande" href="#modulos">Ver os 17 módulos</a>
+      </div>
+      <p class="hero-pe" data-hero>Por dentro: <b>NetFlow</b> · <b>SNMP</b> · <b>Grafana</b> · <b>Gatus</b> · <b>ntfy</b> · <b>IA local</b>, tudo no servidor da instituição.</p>
+    </div>
+    <div class="hero-vitrine" aria-hidden="true">
+      <figure class="cartao-produto c1" data-flutua><figcaption class="jbarra"><b>SENTINEL<span>A</span></b><span>Rede neural</span><em class="selo ok">ao vivo</em></figcaption><img src="assets/telas/neural-800.webp" width="800" height="450" alt=""></figure>
+      <figure class="cartao-produto c3" data-flutua><figcaption class="jbarra"><b>SENTINEL<span>A</span></b><span>Mural da TV</span><em class="selo ok">ao vivo</em></figcaption><img src="assets/telas/mural-800.webp" width="800" height="450" alt=""></figure>
+      <figure class="cartao-produto c2 fone" data-flutua><img src="assets/telas/celular-360.webp" width="360" height="740" alt=""></figure>
+      <div class="chip chip-crit"><span class="selo crit">Crítico</span><span>Varredura interna · 10.30.1.107<small>Wi-Fi de visitantes procurou 64 máquinas</small></span></div>
+      <div class="chip chip-ok"><span class="selo ok">Resolvido</span><span>Porta 18 desligada<small>ocorrência #27 encerrada em 4 min</small></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ faixa de tecnologias -->
+<div class="faixa" id="faixa" aria-label="Tecnologias usadas">
+  <div class="faixa-trilho">
+    <ul>
+      <li>NetFlow</li><li>nDPI</li><li>DNS com registro</li><li>SNMP</li><li>LLDP</li><li>Prometheus</li><li>Grafana</li><li>Gatus</li><li>Alertmanager</li><li>ntfy</li><li>Proxmox VE</li><li>Ansible</li><li>GLPI</li><li>IA local</li>
+    </ul>
+    <ul aria-hidden="true">
+      <li>NetFlow</li><li>nDPI</li><li>DNS com registro</li><li>SNMP</li><li>LLDP</li><li>Prometheus</li><li>Grafana</li><li>Gatus</li><li>Alertmanager</li><li>ntfy</li><li>Proxmox VE</li><li>Ansible</li><li>GLPI</li><li>IA local</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================================================================ antes e depois -->
+<section class="secao" id="problema">
+  <div class="miolo cab">
+    <div>
+      <p class="rotulo" data-revela><b>01</b>Antes e depois</p>
+      <h2 class="titulo" data-revela>Antes, a rede só dava notícia <span class="destaque crit">quando quebrava.</span></h2>
+    </div>
+    <p class="lead" data-revela>Uma universidade tem centenas de computadores, dezenas de switches, câmeras, Wi-Fi de visitantes e um link de internet disputado. Sem uma central, cada problema virava uma caça.</p>
+  </div>
+  <div class="miolo">
+    <ol class="ad-lista">
+      <li class="ad" data-revela><span class="ad-n">01</span><p class="antes"><s>Seis ferramentas, seis logins e seis lugares para olhar.</s></p><p class="depois">Um hub com 17 módulos e um login só.</p></li>
+      <li class="ad" data-revela><span class="ad-n">02</span><p class="antes"><s>Achar a porta de um computador custava uma tarde de planilha.</s></p><p class="depois">IP → switch, porta e VLAN em um clique.</p></li>
+      <li class="ad" data-revela><span class="ad-n">03</span><p class="antes"><s>O incidente aparecia quando alguém ligava reclamando.</s></p><p class="depois">Alerta crítico na TV da sala e no celular do plantão, na hora.</p></li>
+      <li class="ad" data-revela><span class="ad-n">04</span><p class="antes"><s>O mesmo alarme chegando vinte vezes seguidas.</s></p><p class="depois">Avisa uma vez só: agrupa, tira repetição e silencia na manutenção.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================================================================ telas (cartões empilhados) -->
+<section class="secao telas" id="telas">
+  <div class="miolo cab">
+    <div>
+      <p class="rotulo" data-revela><b>02</b>As telas</p>
+      <h2 class="titulo" data-revela>Do mural da sala <span class="destaque">ao bolso.</span></h2>
+    </div>
+    <p class="lead" data-revela>Cinco jeitos de ver a mesma rede, cada um para um momento do dia. Todos abrem no simulador, com a rede fictícia rodando ao vivo.</p>
+  </div>
+  <div class="miolo pilha" data-pilha>
+    <article class="carta noc" style="--i:0;--c:#9F93ED">
+      <div class="carta-txt">
+        <p class="carta-topo"><span class="carta-n"><b>01</b>/05</span><span class="selo">Na parede da sala</span></p>
+        <div class="carta-nome"><img class="carta-ico" src="assets/icones/mural.webp" width="48" height="48" loading="lazy" alt=""><h3>Mural da TV</h3></div>
+        <p>Tráfego, disponibilidade e banda por setor, girando sozinho. Um alerta crítico para a rotação, toma a tela e fala em voz alta para quem está na sala.</p>
+        <ul class="tags"><li>1920×1080</li><li>gira sozinho</li><li>fala o alerta</li></ul>
+        <a class="botao" href="simulador/index.html#/m/mural">Abrir o mural <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="carta-foto"><img src="assets/telas/mural-1600.webp" srcset="assets/telas/mural-800.webp 800w, assets/telas/mural-1600.webp 1600w" sizes="(min-width: 960px) 46vw, 90vw" width="1600" height="900" loading="lazy" decoding="async" alt="Mural da TV: banda por setor, serviços no ar e alertas, numa tela escura de sala de operação"></figure>
+    </article>
+    <article class="carta noc" style="--i:1;--c:#3987e5">
+      <div class="carta-txt">
+        <p class="carta-topo"><span class="carta-n"><b>02</b>/05</span><span class="selo">Quem usa a internet agora</span></p>
+        <div class="carta-nome"><img class="carta-ico" src="assets/icones/neural.webp" width="48" height="48" loading="lazy" alt=""><h3>Rede neural</h3></div>
+        <p>O tráfego desenhado como um grafo vivo, em três níveis: rede, setor e máquina. Clique num setor, depois num computador, e veja com quem ele conversa.</p>
+        <ul class="tags"><li>NetFlow</li><li>DNS</li><li>nDPI</li></ul>
+        <a class="botao" href="simulador/index.html#/m/neural">Abrir a rede neural <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="carta-foto"><img src="assets/telas/neural-1600.webp" srcset="assets/telas/neural-800.webp 800w, assets/telas/neural-1600.webp 1600w" sizes="(min-width: 960px) 46vw, 90vw" width="1600" height="900" loading="lazy" decoding="async" alt="Rede neural: setores no centro, destinos da internet num anel em volta e o tráfego desenhado como linhas de luz"></figure>
+    </article>
+    <article class="carta noc" style="--i:2;--c:#1BAB9F">
+      <div class="carta-txt">
+        <p class="carta-topo"><span class="carta-n"><b>03</b>/05</span><span class="selo">Quem puxa a banda</span></p>
+        <div class="carta-nome"><img class="carta-ico" src="assets/icones/fitas.webp" width="48" height="48" loading="lazy" alt=""><h3>Visão em fitas</h3></div>
+        <p>A mesma rede lida da esquerda para a direita: setor, computador e destino. Fitas de luz mais grossas para quem consome mais; vermelhas quando passam do limite.</p>
+        <ul class="tags"><li>setor → IP → destino</li><li>limiar ajustável</li></ul>
+        <a class="botao" href="simulador/index.html#/m/fitas">Abrir as fitas <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="carta-foto"><img src="assets/telas/fitas-1600.webp" srcset="assets/telas/fitas-800.webp 800w, assets/telas/fitas-1600.webp 1600w" sizes="(min-width: 960px) 46vw, 90vw" width="1600" height="900" loading="lazy" decoding="async" alt="Visão em fitas: faixas de luz ligando setores, computadores e destinos, da esquerda para a direita"></figure>
+    </article>
+    <article class="carta noc" style="--i:3;--c:#2D9FC9">
+      <div class="carta-txt">
+        <p class="carta-topo"><span class="carta-n"><b>04</b>/05</span><span class="selo">Onde está cada aparelho</span></p>
+        <div class="carta-nome"><img class="carta-ico" src="assets/icones/infraweb.webp" width="48" height="48" loading="lazy" alt=""><h3>InfraWeb</h3></div>
+        <p>Racks, switches e portas, com a frente do equipamento desenhada como ela é. Digite um IP e veja o switch, a porta, a VLAN e quem passou por ela.</p>
+        <ul class="tags"><li>SNMP</li><li>LLDP</li><li>tabela MAC</li></ul>
+        <a class="botao" href="simulador/index.html#/m/infraweb/sw/sw-cameras-wifi">Abrir o InfraWeb <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="carta-foto"><img src="assets/telas/infraweb-1600.webp" srcset="assets/telas/infraweb-800.webp 800w, assets/telas/infraweb-1600.webp 1600w" sizes="(min-width: 960px) 46vw, 90vw" width="1600" height="900" loading="lazy" decoding="async" alt="InfraWeb: a frente de um switch com as portas coloridas pelo estado e a tabela de portas"></figure>
+    </article>
+    <article class="carta noc" style="--i:4;--c:#8DBD3F">
+      <div class="carta-txt">
+        <p class="carta-topo"><span class="carta-n"><b>05</b>/05</span><span class="selo">De plantão</span></p>
+        <div class="carta-nome"><img class="carta-ico" src="assets/icones/celular.webp" width="48" height="48" loading="lazy" alt=""><h3>Plantão no celular</h3></div>
+        <p>Os alertas no bolso de quem está de plantão, com o que fazer e o botão de assumir. Instala direto do navegador: sem loja de aplicativos e sem mensalidade.</p>
+        <ul class="tags"><li>ntfy</li><li>instala pelo navegador</li></ul>
+        <a class="botao" href="simulador/index.html#/m/celular">Abrir o plantão <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="carta-foto fone"><img src="assets/telas/celular-720.webp" srcset="assets/telas/celular-360.webp 360w, assets/telas/celular-720.webp 720w" sizes="300px" width="720" height="1480" loading="lazy" decoding="async" alt="Plantão no celular: estado da rede, alertas abertos e o botão de assumir"></figure>
+    </article>
+  </div>
+</section>
+
+<!-- ================================================================ incidente (passos fixos com o celular) -->
+<section class="incidente noc" id="incidente">
+  <div class="miolo inc-grade" data-inc>
+    <div class="inc-texto">
+      <p class="rotulo"><b>03</b>Um caso, do começo ao fim</p>
+      <h2 class="titulo">Do alerta à solução <span class="destaque">em 4 minutos.</span></h2>
+      <p class="inc-relogio" aria-hidden="true"><i></i><span data-relogio>12:08:04</span><small>simulação · passo <b data-inc-num>1</b>/5</small></p>
+      <ol class="passos">
+        <li class="passo on" data-passo="0"><span class="passo-n">01</span><div><h3>Um aparelho começa a varrer a rede</h3><p>Um celular no Wi-Fi de visitantes procura 64 máquinas na porta 445. O coletor percebe pelo tráfego, sem instalar nada nos computadores.</p></div></li>
+        <li class="passo" data-passo="1"><span class="passo-n">02</span><div><h3>A TV da sala para tudo</h3><p>O mural para de girar, fica vermelho e lê o alerta em voz alta para quem está na sala.</p></div></li>
+        <li class="passo" data-passo="2"><span class="passo-n">03</span><div><h3>O celular do plantão toca</h3><p>Quem está de plantão recebe o alerta com o que fazer. Um toque em “Assumir” e o caso tem dono.</p></div></li>
+        <li class="passo" data-passo="3"><span class="passo-n">04</span><div><h3>Quem é, onde está, com quem fala</h3><p>Investigar um IP mostra o aparelho, os destinos e o que ele consultou. O InfraWeb diz onde ele está: access point do refeitório, porta 18 do switch das câmeras e Wi-Fi.</p></div></li>
+        <li class="passo" data-passo="4"><span class="passo-n">05</span><div><h3>Porta desligada, caso encerrado</h3><p>A ocorrência #27 fecha com linha do tempo e nota. O hub volta ao verde e o caso fica no histórico da equipe.</p></div></li>
+      </ol>
+      <a class="botao primario" href="simulador/index.html#/m/mural">Simular o incidente <kbd>I</kbd></a>
+    </div>
+    <div class="palco" aria-hidden="true">
+      <figure class="tela-palco on" data-tela="0"><img src="assets/telas/neural-incidente-1600.webp" srcset="assets/telas/neural-incidente-800.webp 800w, assets/telas/neural-incidente-1600.webp 1600w" sizes="50vw" width="1600" height="900" loading="lazy" decoding="async" alt=""><figcaption>Rede neural</figcaption></figure>
+      <figure class="tela-palco" data-tela="1"><img src="assets/telas/mural-incidente-1600.webp" srcset="assets/telas/mural-incidente-800.webp 800w, assets/telas/mural-incidente-1600.webp 1600w" sizes="50vw" width="1600" height="900" loading="lazy" decoding="async" alt=""><figcaption>Mural da TV <span class="som"><i></i><i></i><i></i><i></i>“Alerta crítico: varredura interna…”</span></figcaption></figure>
+      <figure class="tela-palco" data-tela="2"><img src="assets/telas/investigar-incidente-1600.webp" srcset="assets/telas/investigar-incidente-800.webp 800w, assets/telas/investigar-incidente-1600.webp 1600w" sizes="50vw" width="1600" height="900" loading="lazy" decoding="async" alt=""><figcaption>Investigar um IP</figcaption></figure>
+      <figure class="tela-palco" data-tela="3"><img src="assets/telas/infraweb-incidente-1600.webp" srcset="assets/telas/infraweb-incidente-800.webp 800w, assets/telas/infraweb-incidente-1600.webp 1600w" sizes="50vw" width="1600" height="900" loading="lazy" decoding="async" alt=""><figcaption>InfraWeb · porta 18</figcaption></figure>
+      <figure class="tela-palco" data-tela="4"><img src="assets/telas/hub-resolvido-1600.webp" srcset="assets/telas/hub-resolvido-800.webp 800w, assets/telas/hub-resolvido-1600.webp 1600w" sizes="50vw" width="1600" height="900" loading="lazy" decoding="async" alt=""><figcaption>Hub · resolvido</figcaption></figure>
+      <div class="celular"><div class="celular-tela"><img class="on" data-fone="a" src="assets/telas/celular-incidente-720.webp" srcset="assets/telas/celular-incidente-360.webp 360w, assets/telas/celular-incidente-720.webp 720w" sizes="240px" width="720" height="1480" loading="lazy" decoding="async" alt=""><img data-fone="b" src="assets/telas/celular-720.webp" srcset="assets/telas/celular-360.webp 360w, assets/telas/celular-720.webp 720w" sizes="240px" width="720" height="1480" loading="lazy" decoding="async" alt=""></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ módulos (lista grande) -->
+<section class="secao modulos" id="modulos">
+  <div class="miolo cab">
+    <div>
+      <p class="rotulo" data-revela><b>04</b>Os módulos</p>
+      <h2 class="titulo" data-revela>17 módulos, <span class="destaque">um lugar só.</span></h2>
+    </div>
+    <p class="lead" data-revela>Do mural da TV ao painel de manutenção, separados como no hub. Abra um grupo e clique em qualquer módulo para vê-lo no simulador.</p>
+  </div>
+  <div class="miolo lista-grande">
+    <details class="grupo" open style="--c:var(--g-telas)">
+      <summary><span class="g-nome">Telas do NOC</span><span class="g-qt">4</span><span class="g-ico" aria-hidden="true"><img src="assets/icones/mural.webp" alt="" width="40" height="40" loading="lazy"><img src="assets/icones/neural.webp" alt="" width="40" height="40" loading="lazy"><img src="assets/icones/fitas.webp" alt="" width="40" height="40" loading="lazy"><img src="assets/icones/celular.webp" alt="" width="40" height="40" loading="lazy"></span><i class="g-seta" aria-hidden="true"></i></summary>
+      <div class="mods">
+        <a class="mod" style="--c:#9F93ED" href="simulador/index.html#/m/mural"><img src="assets/icones/mural.webp" width="44" height="44" loading="lazy" alt=""><span class="mod-n">01</span><h3>Mural da TV</h3><p>A rotação da TV: rede neural, disponibilidade, banda e relatório; alerta crítico toma a tela.</p></a>
+        <a class="mod" style="--c:#3363C9" href="simulador/index.html#/m/neural"><img src="assets/icones/neural.webp" width="44" height="44" loading="lazy" alt=""><span class="mod-n">02</span><h3>Rede neural</h3><p>Setores, computadores e destinos ao vivo; em vermelho, os computadores com alerta.</p></a>
+        <a class="mod" style="--c:#1BAB9F" href="simulador/index.html#/m/fitas"><img src="assets/icones/fitas.webp" width="44" height="44" loading="lazy" alt=""><span class="mod-n">03</span><h3>Visão em fitas</h3><p>A mesma rede da esquerda para a direita: setor, computador e destino, com a banda de cada fita.</p></a>
+        <a class="mod" style="--c:#8DBD3F" href="simulador/index.html#/m/celular"><img src="assets/icones/celular.webp" width="44" height="44" loading="lazy" alt=""><span class="mod-n">04</span><h3>Plantão no celular</h3><p>O que apitou e se é grave, para abrir no celular (instala como aplicativo).</p></a>
+      </div>
+    </details>
+    <details class="grupo" style="--c:var(--g-investigacao)">
+      <summary><span class="g-nome">Investigação</span><span class="g-qt">5</span><span class="g-ico" aria-hidden="true"><img src="assets/icones/investigar.webp" alt="" width="40" height="40" loading="lazy"><img src="assets/icones/ocorrencias.webp" alt="" width="40" height="40" loading="lazy"><img src="assets/icones/infraweb.webp" alt="" width="40" height="40" loading="lazy"><img src="assets/icones/mapa.webp" alt="" width="40" height="40" loading="lazy"></span><i class="g-seta" aria-hidden="true"></i></summary>
+      <div class="mods">
+        <a class="mod" style="--c:#E7812D" href="simulador/index.html#/m/investigar"><img src="assets/icones/investigar.webp" width="44" height="44" loading="lazy" alt=""><span class="mod-n">05</span><h3>Investigar um IP</h3><p>Com quem um computador falou: destinos únicos por empresa, porta e país.</p></a>
+        <a class="mod" style="--c:#754BC3" href="simulador/index.html#/m/ocorrencias"><img src="assets/icones/ocorrencias.webp" width="44" height="44" loading="lazy" alt=""><span class="mod-n">06</span><h3>Ocorrências</h3><p>Os casos em investigação: linha do tempo, notas, quem cuida e como terminou.</p></a>
+        <a class="mod" style="--c:#2D9FC9" href="simulador/index.html#/m/infraweb"><img src="assets/icones/infraweb.webp" width="44" height="44" loading="lazy" alt=""><span class="mod-n">07</span><h3>InfraWeb</h3><p>Switches, portas, racks e o “Onde está?”: em que switch e porta está cada IP.</p></a>
+        <a class="mod" style="--c:#3981A5" href="simulador/index.html#/m/mapa"><img src="assets/icones/mapa.webp" width="44" height="44" loading="lazy" alt=""><span class="mod-n">08</span><h3>Mapa da rede</h3><p>Quem está ligado em quem, a partir do firewall, com a banda de cada uplink agora.</p></a>
+        <a class="mod" style="--c:#E76999" href="simulador/index.html#/m/relatorios"><img src="assets/icones/relatorios.webp" width="44" height="44" loading="lazy" alt=""><span class="mod-n">09</span><h3>Relatórios</h3><p>Diário, semanal e mensal, com o comentário da IA local.</p></a>
+      </div>
+    </details>
+    <details class="grupo" style="--c:var(--g-monitoramento)">
+      <summary><span class="g-nome">Monitoramento</span><span class="g-qt">6</span><span class="g-ico" aria-hidden="true"><img src="assets/icones/grafana.webp" alt="" width="40" height="40" loading="lazy"><img src="assets/icones/gatus.webp" alt="" width="40" height="40" loading="lazy"><img src="assets/icones/alertmanager.webp" alt="" width="40" height="40" loading="lazy"><img src="assets/icones/ntfy.webp" alt="" width="40" height="40" loading="lazy"></span><i class="g-seta" aria-hidden="true"></i></summary>
+      <div class="mods">
+        <a class="mod" style="--c:#279363" href="simulador/index.html#/m/grafana"><img src="assets/icones/grafana.webp" width="44" height="44" loading="lazy" alt=""><span class="mod-n">10</span><h3>Grafana</h3><p>Painéis de banda, consumo e saúde dos containers.</p></a>
+        <a class="mod" style="--c:#DB3F39" href="simulador/index.html#/m/gatus"><img src="assets/icones/gatus.webp" width="44" height="44" loading="lazy" alt=""><span class="mod-n">11</span><h3>Gatus</h3><p>Disponibilidade de cada serviço verificado, com o histórico.</p></a>
+        <a class="mod" style="--c:#E7AB1B" href="simulador/index.html#/m/monitorar"><img src="assets/icones/monitorar.webp" width="44" height="44" loading="lazy" alt=""><span class="mod-n">12</span><h3>Monitorar (cadastro)</h3><p>Cadastrar, testar e remover o que o Gatus verifica, sem editar arquivo nenhum.</p></a>
+        <a class="mod" style="--c:#CF3381" href="simulador/index.html#/m/alertmanager"><img src="assets/icones/alertmanager.webp" width="44" height="44" loading="lazy" alt=""><span class="mod-n">13</span><h3>Alertmanager</h3><p>Os alertas ativos e os silêncios: tirar um alerta da TV e do Telegram por um tempo.</p></a>
+        <a class="mod" style="--c:#69ABE1" href="simulador/index.html#/m/ntfy"><img src="assets/icones/ntfy.webp" width="44" height="44" loading="lazy" alt=""><span class="mod-n">14</span><h3>ntfy</h3><p>Os avisos e relatórios que chegam no celular, por tópico.</p></a>
+        <a class="mod" style="--c:#818D9F" href="simulador/index.html#/m/logs"><img src="assets/icones/logs.webp" width="44" height="44" loading="lazy" alt=""><span class="mod-n">15</span><h3>Logs</h3><p>Os registros dos switches, do firewall e dos containers.</p></a>
+      </div>
+    </details>
+    <details class="grupo" style="--c:var(--g-admin)">
+      <summary><span class="g-nome">Administração</span><span class="g-qt">2</span><span class="g-ico" aria-hidden="true"><img src="assets/icones/manutencao.webp" alt="" width="40" height="40" loading="lazy"><img src="assets/icones/proxmox.webp" alt="" width="40" height="40" loading="lazy"></span><i class="g-seta" aria-hidden="true"></i></summary>
+      <div class="mods">
+        <a class="mod" style="--c:#C35D33" href="simulador/index.html#/m/manutencao"><img src="assets/icones/manutencao.webp" width="44" height="44" loading="lazy" alt=""><span class="mod-n">16</span><h3>Painel de manutenção</h3><p>O assistente do SENTINELA: atualizar, conferir a instalação, backup.</p></a>
+        <a class="mod" style="--c:#DBB187" href="simulador/index.html#/m/proxmox"><img src="assets/icones/proxmox.webp" width="44" height="44" loading="lazy" alt=""><span class="mod-n">17</span><h3>Proxmox</h3><p>O servidor que hospeda os containers.</p></a>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ================================================================ como funciona -->
+<section class="secao como" id="como">
+  <div class="miolo cab">
+    <div>
+      <p class="rotulo" data-revela><b>05</b>Como funciona</p>
+      <h2 class="titulo" data-revela>O que a rede já diz, <span class="destaque">organizado.</span></h2>
+    </div>
+    <p class="lead" data-revela>O SENTINELA não instala nada nos computadores. Lê o que a rede já registra, cruza as fontes e entrega cada informação onde ela é útil.</p>
+  </div>
+  <div class="miolo fluxo">
+    <div class="fluxo-col">
+      <p class="fluxo-t">Entra</p>
+      <ul>
+        <li data-revela><b>Tráfego</b><span>NetFlow + nDPI do firewall</span></li>
+        <li data-revela><b>Consultas</b><span>DNS com registro</span></li>
+        <li data-revela><b>Rede física</b><span>SNMP, LLDP e tabela MAC</span></li>
+        <li data-revela><b>Disponibilidade</b><span>verificação a cada minuto</span></li>
+        <li data-revela><b>Registros</b><span>syslog dos equipamentos</span></li>
+        <li data-revela><b>Inventário</b><span>GLPI cruzado com NIST e CISA</span></li>
+      </ul>
+    </div>
+    <div class="fluxo-centro" data-revela>
+      <div class="fluxo-anel" aria-hidden="true"><i></i><i></i></div>
+      <img src="assets/icones/sentinela.webp" width="72" height="72" loading="lazy" alt="">
+      <b>SENTINEL<span>A</span></b>
+      <span>servidor próprio sobre Proxmox VE</span>
+      <ul><li>coletor</li><li>séries históricas</li><li>hub de alertas</li><li>IA local</li></ul>
+    </div>
+    <div class="fluxo-col">
+      <p class="fluxo-t">Sai</p>
+      <ul>
+        <li data-revela><b>Mural da TV</b><span>a sala de operação</span></li>
+        <li data-revela><b>Hub web</b><span>17 módulos, um login</span></li>
+        <li data-revela><b>Celular</b><span>ntfy, sem loja de aplicativos</span></li>
+        <li data-revela><b>Telegram e e-mail</b><span>para quem não está na sala</span></li>
+        <li data-revela><b>Relatório das 8h</b><span>dia, semana e mês</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ números -->
+<section class="numeros" aria-label="Em números">
+  <div class="miolo numeros-grade">
+    <div class="num" data-revela><p class="num-r">Módulos</p><b><span data-conta="17">17</span></b><p>numa tela só, com um login</p></div>
+    <div class="num" data-revela><p class="num-r">Instalação</p><b><span data-conta="7">7</span></b><p>telas: avançar, avançar, instalar</p></div>
+    <div class="num" data-revela><p class="num-r">Licenças</p><b>R$&nbsp;<span data-conta="0">0</span></b><p>todos os componentes são de código aberto</p></div>
+    <div class="num" data-revela><p class="num-r">Dados em casa</p><b><span data-conta="100">100</span>%</b><p>no servidor da instituição, inclusive a IA</p></div>
+  </div>
+</section>
+
+<!-- ================================================================ setor público -->
+<section class="secao publico" id="publico">
+  <div class="miolo cab">
+    <div>
+      <p class="rotulo" data-revela><b>06</b>Setor público</p>
+      <h2 class="titulo" data-revela>Feito por quem opera a rede, <span class="destaque">para o setor público.</span></h2>
+    </div>
+    <p class="lead" data-revela>O que serve a uma universidade serve a outros órgãos com rede própria: mesma instalação, mesmo jeito de operar.</p>
+  </div>
+  <div class="miolo galeria">
+    <article class="vant" style="--c:#F3A5B1"><img src="assets/icones/segredos.webp" width="52" height="52" loading="lazy" alt=""><h3>Os dados ficam em casa</h3><p>Tudo roda no servidor da instituição, até a IA que escreve os relatórios. Nada da rede vai para a nuvem de terceiros.</p></article>
+    <article class="vant" style="--c:#E7AB15"><img src="assets/icones/sentinela.webp" width="52" height="52" loading="lazy" alt=""><h3>Nenhum custo de licença</h3><p>Montado sobre componentes de código aberto e consolidados. O dinheiro público vai para a rede, não para mensalidade.</p></article>
+    <article class="vant" style="--c:#C35D33"><img src="assets/icones/manutencao.webp" width="52" height="52" loading="lazy" alt=""><h3>Instala por assistente</h3><p>Avançar, avançar, instalar, sobre Proxmox VE. Servidor sem internet? Há um pacote offline num arquivo só.</p></article>
+    <article class="vant" style="--c:#8D518D"><img src="assets/icones/acesso.webp" width="52" height="52" loading="lazy" alt=""><h3>Não age sozinho</h3><p>Diagnostica, explica e propõe, com o comando pronto e onde executá-lo. Quem decide é sempre uma pessoa.</p></article>
+    <article class="vant" style="--c:#ED9F45"><img src="assets/icones/saude.webp" width="52" height="52" loading="lazy" alt=""><h3>Vigia a si mesmo</h3><p>Todo dia confere se algum componente ficou desatualizado ou teve vulnerabilidade publicada, em bases públicas oficiais.</p></article>
+    <article class="vant" style="--c:#518157"><img src="assets/icones/historico.webp" width="52" height="52" loading="lazy" alt=""><h3>Uma receita replicável</h3><p>Documentado do começo ao fim, para outra equipe de TI instalar e operar do mesmo jeito.</p></article>
+  </div>
+</section>
+
+<!-- ================================================================ contato -->
+<section class="secao contato" id="contato">
+  <div class="miolo cab">
+    <div>
+      <p class="rotulo" data-revela><b>07</b>Contato</p>
+      <h2 class="titulo" data-revela>Fale com <span class="destaque">quem fez.</span></h2>
+    </div>
+    <p class="lead" data-revela>Dúvidas, uma demonstração com a sua equipe ou a ideia de levar o SENTINELA para outro órgão: escreva para a gente.</p>
+  </div>
+  <div class="miolo contatos">
+    <article class="contato-c" data-revela><span class="av" aria-hidden="true">AF</span><h3>Anderson Tunes Fonseca</h3><a class="email" href="mailto:atunesf@outlook.com">atunesf@outlook.com</a><button type="button" class="botao pequeno copiar" data-copiar="atunesf@outlook.com">Copiar e-mail</button></article>
+    <article class="contato-c" data-revela><span class="av" aria-hidden="true">GS</span><h3>Guilherme Augusto De Souza</h3><a class="email" href="mailto:guilmer.as@hotmail.com">guilmer.as@hotmail.com</a><button type="button" class="botao pequeno copiar" data-copiar="guilmer.as@hotmail.com">Copiar e-mail</button></article>
+    <article class="contato-c" data-revela><span class="av" aria-hidden="true">JS</span><h3>João Pedro Cher Benetis dos Santos</h3><a class="email" href="mailto:joaocher@gmail.com">joaocher@gmail.com</a><button type="button" class="botao pequeno copiar" data-copiar="joaocher@gmail.com">Copiar e-mail</button></article>
+  </div>
+</section>
+
+<!-- ================================================================ chamada final -->
+<section class="final noc" id="ver">
+  <div class="miolo final-grade">
+    <div class="final-texto">
+      <p class="selo ok vivo">Simulador no ar</p>
+      <h2 class="titulo-grande">Veja <span class="destaque">funcionando<i class="traco" aria-hidden="true"></i></span></h2>
+      <p class="lead">O simulador abre as 17 telas com uma rede fictícia rodando ao vivo. Aperte <kbd>I</kbd> para simular um incidente, <kbd>R</kbd> para resolver e <kbd>F</kbd> para tela cheia.</p>
+      <div class="final-acoes">
+        <a class="botao primario grande" href="simulador/index.html">Abrir o simulador <span aria-hidden="true">→</span></a>
+        <a class="botao grande" href="simulador/index.html#/m/mural">Ir direto ao mural</a>
+      </div>
+    </div>
+    <div class="janela fachada">
+      <div class="janela-barra"><b>SENTINEL<span>A</span></b><span>simulador</span><em class="selo ok">ao vivo</em></div>
+      <div class="moldura" data-fachada>
+        <img src="assets/telas/hub-1600.webp" srcset="assets/telas/hub-800.webp 800w, assets/telas/hub-1600.webp 1600w" sizes="(min-width: 960px) 50vw, 92vw" width="1600" height="900" loading="lazy" decoding="async" alt="Hub do simulador">
+        <button class="fachada-play" type="button" data-abrir-sim><i aria-hidden="true"></i>Abrir aqui mesmo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="miolo rodape-grade">
+    <div class="rodape-marca">
+      <div class="marca"><img src="assets/logo.png" width="28" height="28" alt=""><b>SENTINEL<span>A</span></b></div>
+      <p>Central de alertas, inventário, monitoramento e análise de rede de uma universidade estadual paranaense. Apresentado no HubGovTech.</p>
+    </div>
+    <nav aria-label="Rodapé: seções">
+      <h4>Navegação</h4>
+      <a href="#telas">As telas</a><a href="#incidente">O incidente</a><a href="#modulos">Os módulos</a><a href="#como">Como funciona</a><a href="#publico">Setor público</a>
+    </nav>
+    <nav aria-label="Rodapé: simulador">
+      <h4>No simulador</h4>
+      <a href="simulador/index.html">Hub</a><a href="simulador/index.html#/m/mural">Mural da TV</a><a href="simulador/index.html#/m/neural">Rede neural</a><a href="simulador/index.html#/m/infraweb">InfraWeb</a><a href="simulador/index.html#/m/celular">Plantão no celular</a>
+    </nav>
+    <div class="rodape-contato">
+      <h4>Contato</h4>
+      <a href="mailto:atunesf@outlook.com">atunesf@outlook.com</a><a href="mailto:guilmer.as@hotmail.com">guilmer.as@hotmail.com</a><a href="mailto:joaocher@gmail.com">joaocher@gmail.com</a>
+    </div>
+  </div>
+  <div class="miolo rodape-pe">
+    <p>As telas, os endereços e os números desta página vêm de uma simulação com dados fictícios: nada aqui é da rede real. Fontes Inter e JetBrains Mono (SIL Open Font License).</p>
+    <a class="topo-link" href="#topo">Voltar ao topo <i aria-hidden="true">↑</i></a>
+  </div>
+</footer>
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+</body>
+</html>
