@@ -386,6 +386,9 @@ kbd { font: 600 .78em var(--mono); padding: .12em .45em; border-radius: var(--ra
 .traco { position: absolute; left: 0; right: 0; bottom: -.02em; height: .07em; border-radius: 4px; background: var(--marca); transform-origin: left; }
 .final .lead { margin: 22px 0 30px; }
 .final-acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.final-nota { display: flex; align-items: center; gap: 8px; margin: 18px 0 0; color: var(--texto-3); font-size: 13.5px; }
+.final-nota svg { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.final-nota a { color: var(--texto-2); text-underline-offset: 3px; }
 .janela { overflow: hidden; border-radius: 16px; border: 1px solid var(--borda-forte); background: var(--superficie); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .85); }
 .janela-barra { display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 14px; border-bottom: 1px solid var(--borda); font: 500 12px var(--mono); color: var(--texto-3); }
 .janela-barra b { font: 700 11px var(--sans); letter-spacing: .16em; color: var(--texto); }

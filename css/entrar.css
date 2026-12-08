@@ -1,0 +1,65 @@
+/* SENTINELA · tela de entrada do simulador (usa os tokens de site.css) */
+
+.pagina-entrar { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: clamp(20px, 5vw, 48px) 18px; position: relative; isolation: isolate; }
+.pagina-entrar::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(var(--ponto) 1px, transparent 1.3px); background-size: 22px 22px; -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 78%); mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 78%); }
+
+.acesso { width: min(420px, 100%); display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.acesso-marca { display: block; text-decoration: none; }
+.acesso-marca img { width: min(260px, 64vw); height: auto; }
+
+.acesso-cartao { position: relative; width: 100%; display: flex; flex-direction: column; gap: 14px; padding: clamp(22px, 5vw, 32px); border-radius: var(--raio-g); border: 1px solid var(--borda-forte); background: var(--superficie); box-shadow: 0 24px 60px -32px rgba(0, 0, 0, .45); }
+/* faixas verde e amarela do logo, discretas, no topo do cartão */
+.acesso-cartao::before { content: ""; position: absolute; left: 22px; right: 22px; top: -1px; height: 3px; border-radius: 0 0 3px 3px; background: linear-gradient(90deg, #01914b 0 50%, #fbc503 50% 100%); }
+
+.acesso-topo { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
+.acesso-cartao h1 { margin: 2px 0 0; font-size: 22px; line-height: 1.25; letter-spacing: -.01em; }
+.acesso-lead { margin: 0; color: var(--texto-2); font-size: 14.5px; line-height: 1.5; }
+
+.campo { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--texto-2); }
+.campo input { width: 100%; height: 44px; padding: 0 12px; border-radius: var(--raio); border: 1px solid var(--borda-forte); background: var(--fundo); color: var(--texto); font: 500 15px/1 var(--sans); transition: border-color var(--dur), box-shadow var(--dur); }
+.campo input:focus { outline: none; border-color: var(--marca); box-shadow: 0 0 0 3px var(--marca-suave); }
+.campo-senha { position: relative; display: block; }
+.campo-senha input { padding-right: 46px; }
+.ver-senha { position: absolute; right: 4px; top: 4px; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--raio-p); background: transparent; color: var(--texto-3); cursor: pointer; }
+.ver-senha:hover { color: var(--texto); background: var(--superficie-2); }
+.ver-senha svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ver-senha[aria-pressed="true"] { color: var(--marca); }
+
+.acesso-erro { margin: 0; padding: 9px 12px; border-radius: var(--raio); border: 1px solid var(--crit-borda); background: var(--crit-fundo); color: var(--crit-texto); font-size: 13.5px; line-height: 1.45; }
+.acesso-erro[hidden] { display: none; }
+.acesso-cartao.tremer { animation: tremer .32s var(--curva); }
+@keyframes tremer { 20% { transform: translateX(-6px); } 45% { transform: translateX(5px); } 70% { transform: translateX(-3px); } 100% { transform: none; } }
+
+.acesso-entrar { width: 100%; margin-top: 4px; }
+.acesso-entrar[disabled] { opacity: .7; cursor: progress; }
+
+.acesso-ajuda { margin: 0; text-align: center; color: var(--texto-3); font-size: 13px; }
+.acesso-ajuda a, .acesso-voltar { color: var(--texto-2); text-underline-offset: 3px; }
+.acesso-ajuda a:hover, .acesso-voltar:hover { color: var(--texto); }
+.acesso-voltar { font-size: 13.5px; text-decoration: none; }
+.acesso-voltar:hover { text-decoration: underline; }
+
+/* dentro do quadro "Abrir aqui mesmo" da landing: só o formulário, compacto */
+.no-quadro .pagina-entrar { padding: 8px; }
+.no-quadro .acesso { width: min(400px, 100%); gap: 0; }
+.no-quadro .acesso-marca, .no-quadro .acesso-voltar, .no-quadro .acesso-lead { display: none; }
+.no-quadro .acesso-cartao { gap: 8px; padding: 14px 18px; box-shadow: none; }
+.no-quadro .acesso-topo { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin: 0; }
+.no-quadro .acesso-cartao h1 { order: -1; font-size: 17px; margin: 0; white-space: nowrap; }
+.no-quadro .campo input { height: 38px; }
+.no-quadro .ver-senha { top: 1px; }
+.no-quadro .acesso-entrar { min-height: 42px; margin-top: 2px; }
+.no-quadro .acesso-ajuda { font-size: 12px; }
+
+/* quadro baixo (celular): só o essencial */
+@media (max-height: 300px) {
+  .no-quadro .acesso-topo .selo, .no-quadro .acesso-ajuda { display: none; }
+  .no-quadro .campo span:first-child { font-size: 12px; }
+}
+
+@media (max-height: 560px) and (min-width: 420px) {
+  html:not(.no-quadro) .acesso { gap: 14px; }
+  html:not(.no-quadro) .acesso-marca img { width: 180px; }
+}
+
+@media (prefers-reduced-motion: reduce) { .acesso-cartao.tremer { animation: none; } }

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entrar no simulador · SENTINELA</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fontes/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/entrar.css">
+<script>
+  // Mesmo tema da landing e do sistema; dentro do quadro da landing, versão compacta.
+  (function (d) {
+    try { var t = localStorage.getItem("sentinela-tema"); if (t === "light" || t === "dark") d.setAttribute("data-theme", t); } catch (e) {}
+    try { if (window.self !== window.top) d.classList.add("no-quadro"); } catch (e) { d.classList.add("no-quadro"); }
+  })(document.documentElement);
+</script>
+<script src="/js/entrar.js" defer></script>
+</head>
+<body class="pagina-entrar">
+<main class="acesso">
+  <a class="acesso-marca" href="/" target="_top" aria-label="SENTINELA, voltar à página inicial">
+    <img class="l-pos" src="/assets/marca/logo.webp" width="840" height="243" alt="">
+    <img class="l-neg" src="/assets/marca/logo-negativo.webp" width="840" height="243" alt="">
+  </a>
+
+  <form class="acesso-cartao" method="post" action="/entrar" data-entrar>
+    <div class="acesso-topo">
+      <p class="selo ok">Simulador · acesso de teste</p>
+      <h1>Entrar no simulador</h1>
+      <p class="acesso-lead">Use o usuário e a senha de teste que a equipe passou para você.</p>
+    </div>
+
+    <input type="hidden" name="volta" value="">
+
+    <label class="campo">
+      <span>Usuário (e-mail)</span>
+      <input name="usuario" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    </label>
+
+    <label class="campo">
+      <span>Senha</span>
+      <span class="campo-senha">
+        <input name="senha" type="password" autocomplete="current-password" required>
+        <button class="ver-senha" type="button" aria-label="Mostrar senha" aria-pressed="false" data-ver-senha>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </span>
+    </label>
+
+    <p class="acesso-erro" role="alert" data-erro hidden>Usuário ou senha não conferem. Confira e tente de novo.</p>
+
+    <button class="botao primario grande acesso-entrar" type="submit" data-botao>Entrar</button>
+
+    <p class="acesso-ajuda">Não tem acesso? Peça o seu a um dos <a href="/#contato" target="_top">desenvolvedores</a>.</p>
+  </form>
+
+  <a class="acesso-voltar" href="/" target="_top"><span aria-hidden="true">←</span> Voltar para a página do SENTINELA</a>
+</main>
+</body>
+</html>

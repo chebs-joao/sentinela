@@ -1,0 +1,6 @@
+{
+  "name": "sentinela-landing",
+  "private": true,
+  "description": "Landing page do SENTINELA. Site estático, sem dependências nem etapa de build; o package.json só diz que o middleware.js é um módulo ES.",
+  "type": "module"
+}
