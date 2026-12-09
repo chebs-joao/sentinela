@@ -26,7 +26,7 @@ const ACESSOS = [
   { id: "anderson", email: "atunesf@outlook.com", sal: "ARwhm6A2uBXjALJ0FOyiUQ", verificador: "IiwxePOjMZNmZGpmlekF9C8QlyAlF1I8rVtRrO9qV_Q" },
   { id: "cassiano", email: "cassianocarlos73@gmail.com", sal: "Zzr4CuslGTN5WllATrq-Eg", verificador: "qfz5CMCr25Pm-0SzfmzC6n1TN2bGn_BCV72dZ1rkjgo" },
   { id: "guilherme", email: "guilmer.as@hotmail.com", sal: "C5dKlnyjl-ECs2Qcjsmj6Q", verificador: "L6IHVcSWMlEBmUPfNbu1I0F4EjRmenSLDayhyKZ5Nx0" },
-  { id: "joao", email: "joaocher@gmail.com", sal: "tNeO6e24sxuVA822meR_QQ", verificador: "J5p6oDObnwCXDf7IuxsAH_3MNICH-6ZKpBaQ0PXId5s" },
+  { id: "joao", email: "joaocher@gmail.com", sal: "tNeO6e24sxuVA822meR_QQ", verificador: "T2Xg1YXcuK18SIPiH_nhZiSG-1LB2nHkW0XaH00Tu2U" },
 ];
 // </acessos>
 
